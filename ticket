@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تیکت ساز | Ticket Maker</title>
+<style>
+:root{--bg:#f3f5f8;--panel:#fff;--text:#171923;--muted:#687083;--line:#e3e7ef;--accent:#7357ff;--accent2:#a18cff;--shadow:0 18px 50px #1c234015}
+body.dark{--bg:#090b12;--panel:#131722;--text:#f4f5fb;--muted:#a2a9ba;--line:#272e3d;--shadow:0 18px 50px #0006}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;transition:.25s;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px max(5vw,20px);border-bottom:1px solid var(--line)}
+.brand{font-size:22px;font-weight:900;letter-spacing:-1px}.brand span{color:var(--accent)}
+.actions{display:flex;gap:10px}.smallbtn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:10px 14px;border-radius:12px;cursor:pointer;font-weight:700}
+main{width:min(980px,92%);margin:42px auto}.hero{text-align:center;margin-bottom:28px}.eyebrow{color:var(--accent);font-weight:800;font-size:12px;letter-spacing:2px}.hero h1{font-size:clamp(30px,5vw,48px);margin:12px 0}.hero p{color:var(--muted);line-height:1.8;margin:0}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:var(--shadow)}
+h2{font-size:19px;margin:0 0 20px}.field{margin-bottom:16px}.field label{display:block;font-size:13px;font-weight:800;margin-bottom:8px}
+input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--text);font:inherit;outline:none}
+input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #7357ff20}
+.pricehead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.price{font-weight:900;color:var(--accent);font-size:18px}
+input[type=range]{padding:0;accent-color:var(--accent);border:0;background:transparent}
+.primary{width:100%;border:0;border-radius:13px;padding:15px;background:linear-gradient(120deg,var(--accent),#9b68ff);color:white;font:inherit;font-weight:900;cursor:pointer;margin-top:8px;box-shadow:0 8px 22px #7357ff40}
+.note{font-size:12px;color:var(--muted);line-height:1.8;margin-top:12px}
+.lookup{border-top:1px solid var(--line);margin-top:22px;padding-top:20px}.ticket{display:none;margin-top:20px;border:1px dashed var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--panel));border-radius:16px;padding:18px}
+.ticket.show{display:block}.tickettop{display:flex;justify-content:space-between;gap:10px;align-items:center}.ticketid{font-size:21px;font-weight:900;letter-spacing:1px;color:var(--accent);direction:ltr}
+.ticket p{margin:9px 0;color:var(--muted);font-size:13px;line-height:1.7}.ticket strong{color:var(--text)}
+.status{font-size:11px;color:#16a36a;font-weight:900}.toast{min-height:20px;color:#16a36a;font-size:13px;margin-top:10px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:30px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}main{margin:28px auto}.card{padding:20px}header{padding:16px 4%}.brand{font-size:18px}}
+</style>
+</head>
+<body class="dark">
+<header>
+  <div class="brand">TICKET <span>MAKER</span></div>
+  <div class="actions">
+    <button class="smallbtn" id="langBtn">EN</button>
+    <button class="smallbtn" id="themeBtn" aria-label="تغییر پوسته">☀️</button>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="eyebrow" id="eyebrow">SMART TICKET SYSTEM</div>
+    <h1 id="title">تیکت ساز</h1>
+    <p id="subtitle">ثبت‌نام کن، مشخصات گوشی را وارد کن و تیکت اختصاصی خودت را دریافت کن.</p>
+  </section>
+  <section class="grid">
+    <div class="card">
+      <h2 id="formTitle">ساخت تیکت جدید</h2>
+      <form id="ticketForm">
+        <div class="field"><label for="fullName" id="nameLabel">نام و نام خانوادگی</label><input id="fullName" required maxlength="60" placeholder="مثلاً علی رضایی"></div>
+        <div class="field"><label for="phoneModel" id="modelLabel">مدل گوشی</label><input id="phoneModel" required maxlength="60" placeholder="مثلاً Samsung Galaxy A07"></div>
+        <div class="field">
+          <div class="pricehead"><label for="price" id="priceLabel">قیمت گوشی</label><span class="price" id="priceValue">۱۵,۰۰۰,۰۰۰ تومان</span></div>
+          <input id="price" type="range" min="1000000" max="200000000" step="500000" value="15000000">
+        </div>
+        <button class="primary" type="submit" id="createBtn">ساخت تیکت من</button>
+      </form>
+      <div class="note" id="privacyNote">تیکت در همین مرورگر ذخیره می‌شود. برای استفاده واقعی و امن روی چند دستگاه، سایت به سرور و پایگاه داده نیاز دارد.</div>
+      <div class="ticket" id="newTicket"></div>
+      <div class="toast" id="formMessage"></div>
+    </div>
+    <div class="card">
+      <h2 id="lookupTitle">بازیابی تیکت قبلی</h2>
+      <p class="note" id="lookupDesc" style="margin-top:-10px;margin-bottom:18px">اگر قبلاً ثبت‌نام کرده‌ای، شناسه تیکت قبلی‌ات را وارد کن تا همان تیکت نمایش داده شود.</p>
+      <div class="field"><label for="oldId" id="idLabel">شناسه تیکت</label><input id="oldId" placeholder="مثلاً TK-8F2A91"></div>
+      <button class="primary" id="findBtn" type="button">نمایش تیکت قبلی</button>
+      <div class="ticket" id="foundTicket"></div>
+      <div class="toast" id="lookupMessage"></div>
+    </div>
+  </section>
+</main>
+<footer id="footerText">TICKET MAKER · ساده، سریع، اختصاصی</footer>
+<script>
+const $=id=>document.getElementById(id);
+let lang='fa';
+const copy={
+ fa:{eyebrow:'SMART TICKET SYSTEM',title:'تیکت ساز',subtitle:'ثبت‌نام کن، مشخصات گوشی را وارد کن و تیکت اختصاصی خودت را دریافت کن.',formTitle:'ساخت تیکت جدید',name:'نام و نام خانوادگی',model:'مدل گوشی',price:'قیمت گوشی',create:'ساخت تیکت من',lookup:'بازیابی تیکت قبلی',lookupDesc:'اگر قبلاً ثبت‌نام کرده‌ای، شناسه تیکت قبلی‌ات را وارد کن تا همان تیکت نمایش داده شود.',id:'شناسه تیکت',find:'نمایش تیکت قبلی',privacy:'تیکت در همین مرورگر ذخیره می‌شود. برای استفاده واقعی و امن روی چند دستگاه، سایت به سرور و پایگاه داده نیاز دارد.',footer:'TICKET MAKER · ساده، سریع، اختصاصی',namePh:'مثلاً علی رضایی',modelPh:'مثلاً Samsung Galaxy A07',idPh:'مثلاً TK-8F2A91',created:'تیکت با موفقیت ساخته شد.',notFound:'تیکتی با این شناسه در این مرورگر پیدا نشد.',ticket:'تیکت اختصاصی',date:'زمان ثبت',status:'ثبت‌شده',copy:'کپی شناسه'},
+ en:{eyebrow:'SMART TICKET SYSTEM',title:'Ticket Maker',subtitle:'Register, enter your phone details, and receive your personal ticket.',formTitle:'Create a new ticket',name:'Full name',model:'Phone model',price:'Phone price',create:'Create my ticket',lookup:'Find an existing ticket',lookupDesc:'Already registered? Enter your previous ticket ID to view the same ticket.',id:'Ticket ID',find:'Find my ticket',privacy:'Tickets are saved in this browser only. A real secure multi-device service needs a server and database.',footer:'TICKET MAKER · Simple, fast, personal',namePh:'e.g. Alex Smith',modelPh:'e.g. Samsung Galaxy A07',idPh:'e.g. TK-8F2A91',created:'Your ticket was created successfully.',notFound:'No ticket with this ID was found in this browser.',ticket:'Personal ticket',date:'Created at',status:'REGISTERED',copy:'Copy ID'}
+};
+function money(v){return Number(v).toLocaleString(lang==='fa'?'fa-IR':'en-US')+(lang==='fa'?' تومان':' Toman')}
+function updatePrice(){$('priceValue').textContent=money($('price').value)}
+function makeId(){return 'TK-'+Math.random().toString(36).slice(2,8).toUpperCase()}
+function allTickets(){try{return JSON.parse(localStorage.getItem('ticketMakerData')||'{}')}catch{return {}}}
+function saveTickets(data){localStorage.setItem('ticketMakerData',JSON.stringify(data))}
+function ticketHTML(t){let d=new Date(t.createdAt).toLocaleString(lang==='fa'?'fa-IR':'en-US');return `<div class="tickettop"><strong>${copy[lang].ticket}</strong><span class="status">${copy[lang].status}</span></div><div class="ticketid">${t.id}</div><p><strong>${copy[lang].name}:</strong> ${escapeHTML(t.name)}</p><p><strong>${copy[lang].model}:</strong> ${escapeHTML(t.model)}</p><p><strong>${copy[lang].price}:</strong> ${money(t.price)}</p><p><strong>${copy[lang].date}:</strong> ${d}</p><button class="smallbtn copyBtn" type="button">${copy[lang].copy}</button>`}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showTicket(el,t){el.innerHTML=ticketHTML(t);el.classList.add('show');el.querySelector('.copyBtn').onclick=()=>navigator.clipboard?.writeText(t.id)}
+$('price').addEventListener('input',updatePrice);
+$('ticketForm').addEventListener('submit',e=>{
+ e.preventDefault();let name=$('fullName').value.trim(),model=$('phoneModel').value.trim();
+ if(!name||!model)return;
+ let data=allTickets(),id=makeId(),t={id,name,model,price:Number($('price').value),createdAt:new Date().toISOString()};
+ data[id]=t;saveTickets(data);showTicket($('newTicket'),t);$('formMessage').textContent=copy[lang].created;
+});
+$('findBtn').onclick=()=>{let id=$('oldId').value.trim().toUpperCase(),t=allTickets()[id];if(t){showTicket($('foundTicket'),t);$('lookupMessage').textContent=''}else{$('foundTicket').classList.remove('show');$('lookupMessage').textContent=copy[lang].notFound}};
+$('themeBtn').onclick=()=>{document.body.classList.toggle('dark');$('themeBtn').textContent=document.body.classList.contains('dark')?'☀️':'🌙'};
+$('langBtn').onclick=()=>{lang=lang==='fa'?'en':'fa';document.documentElement.lang=lang;document.documentElement.dir=lang==='fa'?'rtl':'ltr';let c=copy[lang];$('eyebrow').textContent=c.eyebrow;$('title').textContent=c.title;$('subtitle').textContent=c.subtitle;$('formTitle').textContent=c.formTitle;$('nameLabel').textContent=c.name;$('modelLabel').textContent=c.model;$('priceLabel').textContent=c.price;$('createBtn').textContent=c.create;$('lookupTitle').textContent=c.lookup;$('lookupDesc').textContent=c.lookupDesc;$('idLabel').textContent=c.id;$('findBtn').textContent=c.find;$('privacyNote').textContent=c.privacy;$('footerText').textContent=c.footer;$('fullName').placeholder=c.namePh;$('phoneModel').placeholder=c.modelPh;$('oldId').placeholder=c.idPh;$('langBtn').textContent=lang==='fa'?'EN':'FA';updatePrice();$('newTicket').classList.remove('show');$('foundTicket').classList.remove('show');$('formMessage').textContent='';$('lookupMessage').textContent=''};
+updatePrice();
+</script>
+</body>
+</html>
